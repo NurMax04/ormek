@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bag and Checkout | Örmek</title>
+  <meta name="description" content="Your bag at Örmek: review your items and choose delivery and payment.">
+  <!-- корзина не должна попадать в индекс, но ссылки с неё учитываются -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.kz/en/cart.html">
+  <link rel="alternate" hreflang="kk" href="https://example.kz/cart.html">
+  <link rel="alternate" hreflang="ru" href="https://example.kz/ru/cart.html">
+  <link rel="alternate" hreflang="en" href="https://example.kz/en/cart.html">
+  <link rel="alternate" hreflang="x-default" href="https://example.kz/cart.html">
+  <meta name="theme-color" content="#f3f0ea">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Örmek">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bag | Örmek">
+  <meta property="og:url" content="https://example.kz/en/cart.html">
+
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Golos+Text:wght@400;500;600&amp;display=swap">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Общие стили -->
+  <link rel="stylesheet" href="../assets/css/common/variables.css">
+  <link rel="stylesheet" href="../assets/css/common/reset.css">
+  <link rel="stylesheet" href="../assets/css/common/base.css">
+  <link rel="stylesheet" href="../assets/css/common/button.css">
+  <link rel="stylesheet" href="../assets/css/common/header.css">
+  <link rel="stylesheet" href="../assets/css/common/lang-switch.css">
+  <link rel="stylesheet" href="../assets/css/common/footer.css">
+  <link rel="stylesheet" href="../assets/css/common/breadcrumbs.css">
+  <link rel="stylesheet" href="../assets/css/common/form.css">
+  <link rel="stylesheet" href="../assets/css/common/toast.css">
+  <!-- Секции корзины / оформления -->
+  <link rel="stylesheet" href="../assets/css/cart/layout.css">
+  <link rel="stylesheet" href="../assets/css/cart/steps.css">
+  <link rel="stylesheet" href="../assets/css/cart/cart-list.css">
+  <link rel="stylesheet" href="../assets/css/cart/checkout.css">
+  <link rel="stylesheet" href="../assets/css/cart/summary.css">
+  <link rel="stylesheet" href="../assets/css/cart/success.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.kz/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Bag", "item": "https://example.kz/en/cart.html" }
+    ]
+  }
+  </script>
+</head>
+<body class="page page--cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner container">
+      <button class="header__burger icon-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="header__burger-line header__burger-line--top" d="M3 8h18"/><path class="header__burger-line header__burger-line--bottom" d="M3 16h18"/></svg>
+      </button>
+
+      <nav class="header__nav nav" id="site-nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="catalog.html">Catalogue</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?category=women">Women</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?category=men">Men</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?sort=new">New in</a></li>
+        </ul>
+        <div class="nav__footer">
+          <nav class="lang-switch lang-switch--nav" aria-label="Site language">
+            <a class="lang-switch__link" href="../cart.html" hreflang="kk" lang="kk" title="Қазақша">Қаз</a>
+            <a class="lang-switch__link" href="../ru/cart.html" hreflang="ru" lang="ru" title="Русский">Рус</a>
+            <a class="lang-switch__link lang-switch__link--active" href="cart.html" hreflang="en" lang="en" title="English" aria-current="true">Eng</a>
+          </nav>
+          <p class="nav__contact">Almaty · <a href="tel:+77270000000">+7 727 000 00 00</a></p>
+        </div>
+      </nav>
+
+      <a class="header__logo" href="index.html" aria-label="Örmek — home">Örmek</a>
+
+      <div class="header__actions">
+        <nav class="lang-switch lang-switch--header" aria-label="Site language">
+          <a class="lang-switch__link" href="../cart.html" hreflang="kk" lang="kk" title="Қазақша">Қаз</a>
+          <a class="lang-switch__link" href="../ru/cart.html" hreflang="ru" lang="ru" title="Русский">Рус</a>
+          <a class="lang-switch__link lang-switch__link--active" href="cart.html" hreflang="en" lang="en" title="English" aria-current="true">Eng</a>
+        </nav>
+        <a class="icon-button" href="catalog.html#catalog-search" aria-label="Search products">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </a>
+        <a class="icon-button header__account" href="account.html" aria-label="My account">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        </a>
+        <a class="icon-button header__cart" href="cart.html" aria-label="Bag" aria-current="page">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="header__cart-count" aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cart-page">
+    <div class="container">
+      <!-- Секция: заголовок + шаги -->
+      <div class="cart-page__head">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol class="breadcrumbs__list">
+              <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
+              <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Bag</span></li>
+            </ol>
+          </nav>
+          <h1 class="cart-page__title">Bag and payment</h1>
+        </div>
+
+        <nav class="steps" aria-label="Order steps">
+          <ol class="steps__list">
+            <li class="steps__item steps__item--current" data-step="cart" aria-current="step">Bag</li>
+            <li class="steps__item" data-step="checkout">Checkout</li>
+            <li class="steps__item" data-step="done">Done</li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Секция: пустая корзина -->
+      <section class="cart-empty" aria-labelledby="cart-empty-title" hidden>
+        <svg class="cart-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <h2 class="cart-empty__title" id="cart-empty-title">Your bag is empty</h2>
+        <p class="cart-empty__text">Pick something you like in the catalogue and tap “Add to bag”.</p>
+        <a class="button button--primary" href="catalog.html">Shop the catalogue</a>
+      </section>
+
+      <!-- Секция: заказ оформлен -->
+      <section class="success" aria-labelledby="success-title" hidden tabindex="-1">
+        <svg class="success__mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle class="success__circle" cx="32" cy="32" r="30" pathLength="1"/>
+          <path class="success__check" d="m20 33 8 8 16-17" pathLength="1"/>
+        </svg>
+        <h2 class="success__title" id="success-title">Thank you, your order has been placed</h2>
+        <p class="success__text">A manager will contact you within 15 minutes to confirm the order. Order details have been sent to your email.</p>
+        <p class="success__order">Order number: <strong data-order-number>—</strong></p>
+        <div class="success__actions">
+          <a class="button button--primary" href="catalog.html">Continue shopping</a>
+          <a class="button button--ghost" href="account.html#orders" data-order-link>Track an order</a>
+        </div>
+      </section>
+
+      <!-- Основной контент: товары + форма + итог -->
+      <div class="cart-page__layout" data-cart-layout>
+        <div class="cart-page__main">
+          <!-- Секция: товары в корзине -->
+          <section aria-labelledby="cart-list-title">
+            <h2 class="cart-page__section-title" id="cart-list-title">Items</h2>
+            <ul class="cart-list" aria-live="polite"></ul>
+          </section>
+
+          <!-- Секция: оформление -->
+          <section class="checkout" aria-labelledby="checkout-title">
+            <h2 class="visually-hidden" id="checkout-title">Checkout</h2>
+            <form class="checkout__form" id="checkout-form" action="#" method="post" novalidate>
+              <fieldset class="checkout__group">
+                <legend class="checkout__legend"><span class="checkout__legend-index">01</span>Contact details</legend>
+                <div class="checkout__grid">
+                  <div class="field checkout__field--wide">
+                    <label class="field__label" for="co-name">Full name *</label>
+                    <input class="field__input" id="co-name" name="name" type="text" autocomplete="name" required minlength="2">
+                    <p class="field__error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="co-phone">Phone *</label>
+                    <input class="field__input" id="co-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+                    <p class="field__error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="co-email">Email</label>
+                    <input class="field__input" id="co-email" name="email" type="email" autocomplete="email">
+                    <p class="field__error" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__group">
+                <legend class="checkout__legend"><span class="checkout__legend-index">02</span>Delivery</legend>
+                <div class="checkout__options">
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="delivery" value="courier" data-cost="1500" checked>
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Courier<span class="choice__note">Almaty, Astana — 1–2 days</span></span>
+                    <span class="checkout__option-price" data-delivery-price="courier">1 500 ₸</span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="delivery" value="post" data-cost="2500">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Kazpost<span class="choice__note">All cities in Kazakhstan — 3–7 days</span></span>
+                    <span class="checkout__option-price" data-delivery-price="post">2 500 ₸</span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="delivery" value="pickup" data-cost="0">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Pick up in store<span class="choice__note">Almaty, 10 Abay Avenue — today</span></span>
+                    <span class="checkout__option-price">Free</span>
+                  </label>
+                </div>
+
+                <div class="checkout__address" data-address>
+                  <div class="checkout__grid">
+                    <div class="field">
+                      <label class="field__label" for="co-city">City *</label>
+                      <select class="field__input field__input--select" id="co-city" name="city" autocomplete="address-level2" required>
+                        <option value="">Choose</option>
+                        <option>Almaty</option>
+                        <option>Astana</option>
+                        <option>Shymkent</option>
+                        <option>Karaganda</option>
+                        <option>Aktobe</option>
+                        <option>Atyrau</option>
+                        <option>Oskemen</option>
+                        <option>Other city</option>
+                      </select>
+                      <p class="field__error" hidden></p>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="co-zip">Postcode</label>
+                      <input class="field__input" id="co-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6">
+                    </div>
+                    <div class="field checkout__field--wide">
+                      <label class="field__label" for="co-address">Address *</label>
+                      <input class="field__input" id="co-address" name="address" type="text" autocomplete="street-address" placeholder="Street, building, apartment" required>
+                      <p class="field__error" hidden></p>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__group">
+                <legend class="checkout__legend"><span class="checkout__legend-index">03</span>Payment</legend>
+                <div class="checkout__options">
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="payment" value="kaspi" checked>
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Kaspi.kz<span class="choice__note">Kaspi Pay or instalments</span></span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="payment" value="card">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Bank card online<span class="choice__note">Visa, Mastercard — secure payment page</span></span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="payment" value="cash">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Pay on delivery<span class="choice__note">Cash or card to the courier</span></span>
+                  </label>
+                </div>
+
+                <div class="field checkout__comment">
+                  <label class="field__label" for="co-comment">Order notes</label>
+                  <textarea class="field__input field__input--textarea" id="co-comment" name="comment" rows="3"></textarea>
+                </div>
+              </fieldset>
+
+              <div class="checkout__consent field">
+                <label class="choice">
+                  <input class="choice__input" type="checkbox" name="consent" required>
+                  <span class="choice__control"></span>
+                  <span class="choice__label">I agree to the processing of my personal data and the <a href="#" class="text-link">terms of sale</a> </span>
+                </label>
+                <p class="field__error" hidden></p>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Секция: итог -->
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 class="summary__title" id="summary-title">Order</h2>
+          <dl class="summary__rows">
+            <div class="summary__row"><dt>Items (<span data-summary-count>0</span>)</dt><dd data-summary-subtotal>0 ₸</dd></div>
+            <div class="summary__row"><dt>Delivery</dt><dd data-summary-delivery>—</dd></div>
+            <div class="summary__row summary__row--discount" data-summary-discount-row hidden><dt>Promo code</dt><dd data-summary-discount>0 ₸</dd></div>
+            <div class="summary__row summary__row--total"><dt>Total</dt><dd data-summary-total>0 ₸</dd></div>
+          </dl>
+
+          <p class="summary__hint" data-summary-hint>Until free delivery —</p>
+          <div class="summary__progress" aria-hidden="true"><div class="summary__progress-bar" data-summary-progress></div></div>
+
+          <form class="summary__promo-form" novalidate>
+            <div class="summary__promo">
+              <label class="visually-hidden" for="promo">Promo code</label>
+              <input class="field__input" id="promo" name="promo" type="text" placeholder="Promo code" autocomplete="off">
+              <button class="button button--ghost button--small" type="submit">Apply</button>
+            </div>
+            <p class="summary__promo-message" role="status" hidden></p>
+          </form>
+
+          <button class="summary__submit button button--primary button--block" type="submit" form="checkout-form">Place order</button>
+          <p class="summary__secure">
+            <svg class="summary__secure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Your data is sent over a secure connection
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="footer__logo" href="index.html">Örmek</a>
+          <p class="footer__about">A small sewing workshop in Almaty. We make everyday essentials from natural fabrics.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Shop sections">
+          <h2 class="footer__title">Shop</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html?category=women">Women</a></li>
+            <li><a class="footer__link" href="catalog.html?category=men">Men</a></li>
+            <li><a class="footer__link" href="catalog.html?sort=new">New in</a></li>
+            <li><a class="footer__link" href="catalog.html?sale=1">Sale</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Customer help">
+          <h2 class="footer__title">Help</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="account.html#track">Track your order</a></li>
+            <li><a class="footer__link" href="#">Delivery and payment</a></li>
+            <li><a class="footer__link" href="#">Returns</a></li>
+            <li><a class="footer__link" href="#">Size chart</a></li>
+            <li><a class="footer__link" href="#">Privacy policy</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__title">Contact</h2>
+          <address class="footer__address footer__list">
+            <span>10 Abay Avenue, Almaty</span>
+            <a class="footer__link" href="tel:+77270000000">+7 727 000 00 00</a>
+            <a class="footer__link" href="mailto:hello@example.kz">hello@example.kz</a>
+            <span>Daily 10:00–20:00</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Örmek. All rights reserved.</p>
+        <ul class="footer__socials">
+          <li><a class="footer__link" href="#" rel="noopener">Instagram</a></li>
+          <li><a class="footer__link" href="#" rel="noopener">Telegram</a></li>
+          <li><a class="footer__link" href="#" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Общие скрипты -->
+  <script src="../assets/js/common/i18n.js" defer></script>
+  <script src="../assets/js/common/products.js" defer></script>
+  <script src="../assets/js/common/cart-store.js" defer></script>
+  <script src="../assets/js/common/account-store.js" defer></script>
+  <script src="../assets/js/common/phone.js" defer></script>
+  <script src="../assets/js/common/toast.js" defer></script>
+  <script src="../assets/js/common/header.js" defer></script>
+  <!-- Скрипты корзины / оформления -->
+  <script src="../assets/js/cart/cart-list.js" defer></script>
+  <script src="../assets/js/cart/summary.js" defer></script>
+  <script src="../assets/js/cart/checkout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* Account — Block: orders (список заказов), order (заказ с деталями), status (бейдж статуса)
+   WordPress: woocommerce/myaccount/orders.php, view-order.php, order/order-details.php */
+
+.orders {
+  display: grid;
+  border-top: 1px solid var(--c-line);
+}
+
+.orders__item {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.orders-empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 40px 0;
+  color: var(--c-muted);
+}
+
+/* --- order --- */
+.order {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.order__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto 20px;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.order__summary::-webkit-details-marker {
+  display: none;
+}
+
+.order__summary:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 4px;
+}
+
+.order__head {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.order__number {
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.order__date {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.order__thumbs {
+  display: flex;
+}
+
+.order__thumb {
+  width: 40px;
+  height: 53px;
+  object-fit: cover;
+  border: 2px solid var(--c-bg);
+  background: var(--c-line);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.order__thumb + .order__thumb {
+  margin-left: -14px;
+}
+
+.order__summary:hover .order__thumb:nth-child(2) { transform: translateX(6px); }
+.order__summary:hover .order__thumb:nth-child(3) { transform: translateX(12px); }
+
+.order__total {
+  min-width: 96px;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.order__chevron {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.order[open] .order__chevron {
+  transform: rotate(180deg);
+}
+
+.order__content {
+  overflow: hidden;
+}
+
+.order__body {
+  display: grid;
+  gap: 28px;
+  padding: 8px 0 32px;
+}
+
+.order__expected {
+  margin-top: -12px;
+  font-size: var(--fs-sm);
+  color: var(--c-accent);
+}
+
+.order__items {
+  display: grid;
+  gap: 14px;
+}
+
+.order__item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.order__item-img {
+  width: 64px;
+  height: 85px;
+  object-fit: cover;
+  background: var(--c-line);
+}
+
+.order__item-info {
+  display: grid;
+  gap: 4px;
+}
+
+.order__item-name {
+  font-weight: 500;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.order__item-name:hover {
+  color: var(--c-accent);
+}
+
+.order__item-meta {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.order__item-price {
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.order__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  padding: 24px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+}
+
+.order__info,
+.order__totals {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  font-size: var(--fs-sm);
+}
+
+.order__info .order__row {
+  display: grid;
+  gap: 2px;
+}
+
+.order__info dt {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.order__totals .order__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.order__totals dt {
+  color: var(--c-muted);
+}
+
+.order__row--total {
+  padding-top: 10px;
+  border-top: 1px solid var(--c-line);
+  font-weight: 600;
+}
+
+.order__totals .order__row--total dt {
+  color: var(--c-ink);
+}
+
+.order__code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+}
+
+.order__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* --- status --- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--placed,
+.status--processing { color: var(--c-ink-soft); }
+.status--shipped { color: var(--c-accent); }
+.status--completed { color: var(--c-success); }
+.status--cancelled { color: var(--c-muted); }
+
+.status--shipped::before {
+  animation: status-pulse 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes status-pulse {
+  50% { opacity: 0.25; }
+}
+
+@media (max-width: 700px) {
+  .order__summary {
+    grid-template-columns: minmax(0, 1fr) auto 20px;
+    grid-template-areas:
+      "head total chevron"
+      "status thumbs thumbs";
+    row-gap: 12px;
+  }
+
+  .order__head { grid-area: head; }
+  .order__summary > .status { grid-area: status; justify-self: start; }
+  .order__thumbs { grid-area: thumbs; justify-self: end; }
+  .order__total { grid-area: total; min-width: 0; }
+  .order__chevron { grid-area: chevron; }
+
+  .order__grid {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status--shipped::before { animation: none; }
+}

@@ -1,0 +1,44 @@
+/* Catalog — Block: pagination */
+
+.pagination {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.pagination__list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__link {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-fast);
+}
+
+.pagination__link:hover {
+  border-color: var(--c-line-strong);
+}
+
+.pagination__link--current {
+  border-color: var(--c-ink);
+  font-weight: 500;
+}
+
+.pagination__link--disabled {
+  color: var(--c-line-strong);
+  pointer-events: none;
+}
+
+.pagination__icon {
+  width: 18px;
+  height: 18px;
+}

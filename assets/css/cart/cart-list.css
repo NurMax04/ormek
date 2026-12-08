@@ -1,0 +1,133 @@
+/* Cart — Block: cart-list (товары в корзине) и cart-empty */
+
+.cart-list {
+  border-top: 1px solid var(--c-line);
+}
+
+.cart-list__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 20px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--c-line);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+  animation: cart-item-in var(--dur) var(--ease-out) both;
+}
+
+@keyframes cart-item-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.cart-list__item.is-removing {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+.cart-list__media {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e6e1d8;
+}
+
+.cart-list__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-list__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cart-list__name {
+  font-size: var(--fs-base);
+  font-weight: 500;
+}
+
+.cart-list__name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cart-list__meta {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.cart-list__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.cart-list__remove {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast);
+}
+
+.cart-list__remove:hover {
+  color: var(--c-error);
+}
+
+.cart-list__price {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.cart-list__unit {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+@media (max-width: 560px) {
+  .cart-list__item {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .cart-list__price {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* Block: cart-empty */
+.cart-empty {
+  padding: clamp(48px, 8vw, 112px) 24px;
+  text-align: center;
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.cart-empty__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 24px;
+  color: var(--c-muted);
+}
+
+.cart-empty__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.cart-empty__text {
+  max-width: 40ch;
+  margin: 12px auto 28px;
+  color: var(--c-muted);
+}

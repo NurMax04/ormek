@@ -1,0 +1,66 @@
+/* Cart — Block: steps (Себет → Рәсімдеу → Дайын) */
+
+.steps__list {
+  display: flex;
+  gap: 8px;
+  counter-reset: step;
+  font-size: var(--fs-xs);
+}
+
+.steps__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-muted);
+  counter-increment: step;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.steps__item::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur);
+}
+
+.steps__item + .steps__item::after {
+  order: -1;
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--c-line-strong);
+}
+
+.steps__item--current {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+.steps__item--current::before {
+  border-color: var(--c-ink);
+}
+
+.steps__item--done {
+  color: var(--c-ink);
+}
+
+.steps__item--done::before {
+  content: "✓";
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-surface);
+}
+
+@media (max-width: 480px) {
+  .steps__item + .steps__item::after {
+    width: 12px;
+  }
+}

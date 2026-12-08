@@ -1,0 +1,70 @@
+/* Catalog — Block: seo-text (текст категории + FAQ) */
+
+.seo-text {
+  border-top: 1px solid var(--c-line);
+}
+
+.seo-text__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 96px);
+}
+
+.seo-text__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.seo-text__body p {
+  margin-top: 16px;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.seo-text__faq {
+  border-top: 1px solid var(--c-line);
+}
+
+.seo-text__question {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.seo-text__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.seo-text__summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-text__summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.seo-text__question[open] .seo-text__summary::after {
+  transform: rotate(45deg);
+}
+
+.seo-text__answer {
+  padding-bottom: 18px;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+@media (max-width: 768px) {
+  .seo-text__inner {
+    grid-template-columns: 1fr;
+  }
+}

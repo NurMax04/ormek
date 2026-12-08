@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="kk" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Себет және тапсырысты рәсімдеу | Örmek</title>
+  <meta name="description" content="Örmek дүкеніндегі себетіңіз: тауарларды тексеріп, жеткізу мен төлем тәсілін таңдаңыз.">
+  <!-- корзина не должна попадать в индекс, но ссылки с неё учитываются -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.kz/cart.html">
+  <link rel="alternate" hreflang="kk" href="https://example.kz/cart.html">
+  <link rel="alternate" hreflang="ru" href="https://example.kz/ru/cart.html">
+  <link rel="alternate" hreflang="en" href="https://example.kz/en/cart.html">
+  <link rel="alternate" hreflang="x-default" href="https://example.kz/cart.html">
+  <meta name="theme-color" content="#f3f0ea">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Örmek">
+  <meta property="og:locale" content="kk_KZ">
+  <meta property="og:title" content="Себет | Örmek">
+  <meta property="og:url" content="https://example.kz/cart.html">
+
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Golos+Text:wght@400;500;600&amp;display=swap">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Общие стили -->
+  <link rel="stylesheet" href="assets/css/common/variables.css">
+  <link rel="stylesheet" href="assets/css/common/reset.css">
+  <link rel="stylesheet" href="assets/css/common/base.css">
+  <link rel="stylesheet" href="assets/css/common/button.css">
+  <link rel="stylesheet" href="assets/css/common/header.css">
+  <link rel="stylesheet" href="assets/css/common/lang-switch.css">
+  <link rel="stylesheet" href="assets/css/common/footer.css">
+  <link rel="stylesheet" href="assets/css/common/breadcrumbs.css">
+  <link rel="stylesheet" href="assets/css/common/form.css">
+  <link rel="stylesheet" href="assets/css/common/toast.css">
+  <!-- Секции корзины / оформления -->
+  <link rel="stylesheet" href="assets/css/cart/layout.css">
+  <link rel="stylesheet" href="assets/css/cart/steps.css">
+  <link rel="stylesheet" href="assets/css/cart/cart-list.css">
+  <link rel="stylesheet" href="assets/css/cart/checkout.css">
+  <link rel="stylesheet" href="assets/css/cart/summary.css">
+  <link rel="stylesheet" href="assets/css/cart/success.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Басты бет", "item": "https://example.kz/" },
+      { "@type": "ListItem", "position": 2, "name": "Себет", "item": "https://example.kz/cart.html" }
+    ]
+  }
+  </script>
+</head>
+<body class="page page--cart">
+  <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+
+  <header class="header">
+    <div class="header__inner container">
+      <button class="header__burger icon-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Мәзірді ашу">
+        <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="header__burger-line header__burger-line--top" d="M3 8h18"/><path class="header__burger-line header__burger-line--bottom" d="M3 16h18"/></svg>
+      </button>
+
+      <nav class="header__nav nav" id="site-nav" aria-label="Негізгі мәзір">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="catalog.html">Каталог</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?category=women">Әйелдер</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?category=men">Ерлер</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?sort=new">Жаңа келгендер</a></li>
+        </ul>
+        <div class="nav__footer">
+          <nav class="lang-switch lang-switch--nav" aria-label="Сайт тілі">
+            <a class="lang-switch__link lang-switch__link--active" href="cart.html" hreflang="kk" lang="kk" title="Қазақша" aria-current="true">Қаз</a>
+            <a class="lang-switch__link" href="ru/cart.html" hreflang="ru" lang="ru" title="Русский">Рус</a>
+            <a class="lang-switch__link" href="en/cart.html" hreflang="en" lang="en" title="English">Eng</a>
+          </nav>
+          <p class="nav__contact">Алматы · <a href="tel:+77270000000">+7 727 000 00 00</a></p>
+        </div>
+      </nav>
+
+      <a class="header__logo" href="index.html" aria-label="Örmek — басты бет">Örmek</a>
+
+      <div class="header__actions">
+        <nav class="lang-switch lang-switch--header" aria-label="Сайт тілі">
+          <a class="lang-switch__link lang-switch__link--active" href="cart.html" hreflang="kk" lang="kk" title="Қазақша" aria-current="true">Қаз</a>
+          <a class="lang-switch__link" href="ru/cart.html" hreflang="ru" lang="ru" title="Русский">Рус</a>
+          <a class="lang-switch__link" href="en/cart.html" hreflang="en" lang="en" title="English">Eng</a>
+        </nav>
+        <a class="icon-button" href="catalog.html#catalog-search" aria-label="Тауар іздеу">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </a>
+        <a class="icon-button header__account" href="account.html" aria-label="Жеке кабинет">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        </a>
+        <a class="icon-button header__cart" href="cart.html" aria-label="Себет" aria-current="page">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="header__cart-count" aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cart-page">
+    <div class="container">
+      <!-- Секция: заголовок + шаги -->
+      <div class="cart-page__head">
+        <div>
+          <nav class="breadcrumbs" aria-label="Нан үгінділері">
+            <ol class="breadcrumbs__list">
+              <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Басты бет</a></li>
+              <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Себет</span></li>
+            </ol>
+          </nav>
+          <h1 class="cart-page__title">Себет және төлем</h1>
+        </div>
+
+        <nav class="steps" aria-label="Тапсырыс кезеңдері">
+          <ol class="steps__list">
+            <li class="steps__item steps__item--current" data-step="cart" aria-current="step">Себет</li>
+            <li class="steps__item" data-step="checkout">Рәсімдеу</li>
+            <li class="steps__item" data-step="done">Дайын</li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Секция: пустая корзина -->
+      <section class="cart-empty" aria-labelledby="cart-empty-title" hidden>
+        <svg class="cart-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <h2 class="cart-empty__title" id="cart-empty-title">Себетіңіз әзірге бос</h2>
+        <p class="cart-empty__text">Каталогтан ұнаған затты таңдап, «Себетке қосу» батырмасын басыңыз.</p>
+        <a class="button button--primary" href="catalog.html">Каталогқа өту</a>
+      </section>
+
+      <!-- Секция: заказ оформлен -->
+      <section class="success" aria-labelledby="success-title" hidden tabindex="-1">
+        <svg class="success__mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle class="success__circle" cx="32" cy="32" r="30" pathLength="1"/>
+          <path class="success__check" d="m20 33 8 8 16-17" pathLength="1"/>
+        </svg>
+        <h2 class="success__title" id="success-title">Рахмет, тапсырысыңыз қабылданды</h2>
+        <p class="success__text">Менеджер 15 минут ішінде хабарласып, тапсырысты растайды. Тапсырыс туралы ақпарат поштаңызға жіберілді.</p>
+        <p class="success__order">Тапсырыс нөмірі: <strong data-order-number>—</strong></p>
+        <div class="success__actions">
+          <a class="button button--primary" href="catalog.html">Сатып алуды жалғастыру</a>
+          <a class="button button--ghost" href="account.html#orders" data-order-link>Тапсырысты бақылау</a>
+        </div>
+      </section>
+
+      <!-- Основной контент: товары + форма + итог -->
+      <div class="cart-page__layout" data-cart-layout>
+        <div class="cart-page__main">
+          <!-- Секция: товары в корзине -->
+          <section aria-labelledby="cart-list-title">
+            <h2 class="cart-page__section-title" id="cart-list-title">Тауарлар</h2>
+            <ul class="cart-list" aria-live="polite"></ul>
+          </section>
+
+          <!-- Секция: оформление -->
+          <section class="checkout" aria-labelledby="checkout-title">
+            <h2 class="visually-hidden" id="checkout-title">Тапсырысты рәсімдеу</h2>
+            <form class="checkout__form" id="checkout-form" action="#" method="post" novalidate>
+              <fieldset class="checkout__group">
+                <legend class="checkout__legend"><span class="checkout__legend-index">01</span>Байланыс деректері</legend>
+                <div class="checkout__grid">
+                  <div class="field checkout__field--wide">
+                    <label class="field__label" for="co-name">Аты-жөніңіз *</label>
+                    <input class="field__input" id="co-name" name="name" type="text" autocomplete="name" required minlength="2">
+                    <p class="field__error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="co-phone">Телефон *</label>
+                    <input class="field__input" id="co-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+                    <p class="field__error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="co-email">Электрондық пошта</label>
+                    <input class="field__input" id="co-email" name="email" type="email" autocomplete="email">
+                    <p class="field__error" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__group">
+                <legend class="checkout__legend"><span class="checkout__legend-index">02</span>Жеткізу</legend>
+                <div class="checkout__options">
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="delivery" value="courier" data-cost="1500" checked>
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Курьер<span class="choice__note">Алматы, Астана — 1–2 күн</span></span>
+                    <span class="checkout__option-price" data-delivery-price="courier">1 500 ₸</span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="delivery" value="post" data-cost="2500">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Қазпошта<span class="choice__note">Қазақстанның барлық қалалары — 3–7 күн</span></span>
+                    <span class="checkout__option-price" data-delivery-price="post">2 500 ₸</span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="delivery" value="pickup" data-cost="0">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Дүкеннен алып кету<span class="choice__note">Алматы, Абай даңғылы, 10 — бүгін</span></span>
+                    <span class="checkout__option-price">Тегін</span>
+                  </label>
+                </div>
+
+                <div class="checkout__address" data-address>
+                  <div class="checkout__grid">
+                    <div class="field">
+                      <label class="field__label" for="co-city">Қала *</label>
+                      <select class="field__input field__input--select" id="co-city" name="city" autocomplete="address-level2" required>
+                        <option value="">Таңдаңыз</option>
+                        <option>Алматы</option>
+                        <option>Астана</option>
+                        <option>Шымкент</option>
+                        <option>Қарағанды</option>
+                        <option>Ақтөбе</option>
+                        <option>Атырау</option>
+                        <option>Өскемен</option>
+                        <option>Басқа қала</option>
+                      </select>
+                      <p class="field__error" hidden></p>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="co-zip">Пошта индексі</label>
+                      <input class="field__input" id="co-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6">
+                    </div>
+                    <div class="field checkout__field--wide">
+                      <label class="field__label" for="co-address">Мекенжай *</label>
+                      <input class="field__input" id="co-address" name="address" type="text" autocomplete="street-address" placeholder="Көше, үй, пәтер" required>
+                      <p class="field__error" hidden></p>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__group">
+                <legend class="checkout__legend"><span class="checkout__legend-index">03</span>Төлем</legend>
+                <div class="checkout__options">
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="payment" value="kaspi" checked>
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Kaspi.kz<span class="choice__note">Kaspi Pay немесе бөліп төлеу</span></span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="payment" value="card">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Банк картасы онлайн<span class="choice__note">Visa, Mastercard — қорғалған төлем беті</span></span>
+                  </label>
+                  <label class="checkout__option choice choice--radio">
+                    <input class="choice__input" type="radio" name="payment" value="cash">
+                    <span class="choice__control"></span>
+                    <span class="choice__label">Алған кезде төлеу<span class="choice__note">Курьерге қолма-қол немесе картамен</span></span>
+                  </label>
+                </div>
+
+                <div class="field checkout__comment">
+                  <label class="field__label" for="co-comment">Тапсырысқа түсініктеме</label>
+                  <textarea class="field__input field__input--textarea" id="co-comment" name="comment" rows="3"></textarea>
+                </div>
+              </fieldset>
+
+              <div class="checkout__consent field">
+                <label class="choice">
+                  <input class="choice__input" type="checkbox" name="consent" required>
+                  <span class="choice__control"></span>
+                  <span class="choice__label">Жеке деректерді өңдеуге және <a href="#" class="text-link">ұсыныс шартына</a> келісемін</span>
+                </label>
+                <p class="field__error" hidden></p>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Секция: итог -->
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 class="summary__title" id="summary-title">Тапсырыс</h2>
+          <dl class="summary__rows">
+            <div class="summary__row"><dt>Тауарлар (<span data-summary-count>0</span>)</dt><dd data-summary-subtotal>0 ₸</dd></div>
+            <div class="summary__row"><dt>Жеткізу</dt><dd data-summary-delivery>—</dd></div>
+            <div class="summary__row summary__row--discount" data-summary-discount-row hidden><dt>Промокод</dt><dd data-summary-discount>0 ₸</dd></div>
+            <div class="summary__row summary__row--total"><dt>Барлығы</dt><dd data-summary-total>0 ₸</dd></div>
+          </dl>
+
+          <p class="summary__hint" data-summary-hint>Тегін жеткізуге дейін —</p>
+          <div class="summary__progress" aria-hidden="true"><div class="summary__progress-bar" data-summary-progress></div></div>
+
+          <form class="summary__promo-form" novalidate>
+            <div class="summary__promo">
+              <label class="visually-hidden" for="promo">Промокод</label>
+              <input class="field__input" id="promo" name="promo" type="text" placeholder="Промокод" autocomplete="off">
+              <button class="button button--ghost button--small" type="submit">Қолдану</button>
+            </div>
+            <p class="summary__promo-message" role="status" hidden></p>
+          </form>
+
+          <button class="summary__submit button button--primary button--block" type="submit" form="checkout-form">Тапсырыс беру</button>
+          <p class="summary__secure">
+            <svg class="summary__secure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Деректер қорғалған байланыс арқылы жіберіледі
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="footer__logo" href="index.html">Örmek</a>
+          <p class="footer__about">Алматыдағы шағын тігін шеберханасы. Табиғи матадан күнделікті киюге арналған базалық киім тігеміз.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Дүкен бөлімдері">
+          <h2 class="footer__title">Дүкен</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html?category=women">Әйелдерге</a></li>
+            <li><a class="footer__link" href="catalog.html?category=men">Ерлерге</a></li>
+            <li><a class="footer__link" href="catalog.html?sort=new">Жаңа келгендер</a></li>
+            <li><a class="footer__link" href="catalog.html?sale=1">Жеңілдіктер</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Сатып алушыға көмек">
+          <h2 class="footer__title">Көмек</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="account.html#track">Тапсырысты бақылау</a></li>
+            <li><a class="footer__link" href="#">Жеткізу және төлем</a></li>
+            <li><a class="footer__link" href="#">Тауарды қайтару</a></li>
+            <li><a class="footer__link" href="#">Өлшем кестесі</a></li>
+            <li><a class="footer__link" href="#">Құпиялылық саясаты</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__title">Байланыс</h2>
+          <address class="footer__address footer__list">
+            <span>Алматы, Абай даңғылы, 10</span>
+            <a class="footer__link" href="tel:+77270000000">+7 727 000 00 00</a>
+            <a class="footer__link" href="mailto:hello@example.kz">hello@example.kz</a>
+            <span>Күн сайын 10:00–20:00</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Örmek. Барлық құқықтар қорғалған.</p>
+        <ul class="footer__socials">
+          <li><a class="footer__link" href="#" rel="noopener">Instagram</a></li>
+          <li><a class="footer__link" href="#" rel="noopener">Telegram</a></li>
+          <li><a class="footer__link" href="#" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Общие скрипты -->
+  <script src="assets/js/common/i18n.js" defer></script>
+  <script src="assets/js/common/products.js" defer></script>
+  <script src="assets/js/common/cart-store.js" defer></script>
+  <script src="assets/js/common/account-store.js" defer></script>
+  <script src="assets/js/common/phone.js" defer></script>
+  <script src="assets/js/common/toast.js" defer></script>
+  <script src="assets/js/common/header.js" defer></script>
+  <!-- Скрипты корзины / оформления -->
+  <script src="assets/js/cart/cart-list.js" defer></script>
+  <script src="assets/js/cart/summary.js" defer></script>
+  <script src="assets/js/cart/checkout.js" defer></script>
+</body>
+</html>

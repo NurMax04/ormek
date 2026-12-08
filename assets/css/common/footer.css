@@ -1,0 +1,91 @@
+/* Block: footer (WordPress: footer.php) */
+
+.footer {
+  margin-top: auto;
+  padding-top: clamp(56px, 7vw, 96px);
+  background: var(--c-ink);
+  color: #d8d3c9;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 40px;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.footer__logo {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-family: var(--f-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-surface);
+}
+
+.footer__about {
+  max-width: 34ch;
+  font-size: var(--fs-sm);
+  color: #a8a296;
+}
+
+.footer__title {
+  margin-bottom: 18px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a8478;
+}
+
+.footer__list {
+  display: grid;
+  gap: 10px;
+  font-size: var(--fs-sm);
+}
+
+.footer__link {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__link:hover {
+  color: var(--c-surface);
+}
+
+.footer__address {
+  font-style: normal;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 24px;
+  border-top: 1px solid #34322d;
+  font-size: var(--fs-xs);
+  color: #8a8478;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}

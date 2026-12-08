@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account — Orders and Delivery Status | Örmek</title>
+  <meta name="description" content="Your Örmek account: order status, delivery tracking, purchase history and personal details.">
+  <!-- личный кабинет не индексируется -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.kz/en/account.html">
+  <link rel="alternate" hreflang="kk" href="https://example.kz/account.html">
+  <link rel="alternate" hreflang="ru" href="https://example.kz/ru/account.html">
+  <link rel="alternate" hreflang="en" href="https://example.kz/en/account.html">
+  <link rel="alternate" hreflang="x-default" href="https://example.kz/account.html">
+  <meta name="theme-color" content="#f3f0ea">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Örmek">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="My account | Örmek">
+  <meta property="og:url" content="https://example.kz/en/account.html">
+
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Golos+Text:wght@400;500;600&amp;display=swap">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Общие стили -->
+  <link rel="stylesheet" href="../assets/css/common/variables.css">
+  <link rel="stylesheet" href="../assets/css/common/reset.css">
+  <link rel="stylesheet" href="../assets/css/common/base.css">
+  <link rel="stylesheet" href="../assets/css/common/button.css">
+  <link rel="stylesheet" href="../assets/css/common/header.css">
+  <link rel="stylesheet" href="../assets/css/common/lang-switch.css">
+  <link rel="stylesheet" href="../assets/css/common/footer.css">
+  <link rel="stylesheet" href="../assets/css/common/breadcrumbs.css">
+  <link rel="stylesheet" href="../assets/css/common/form.css">
+  <link rel="stylesheet" href="../assets/css/common/toast.css">
+  <!-- Секции личного кабинета -->
+  <link rel="stylesheet" href="../assets/css/account/layout.css">
+  <link rel="stylesheet" href="../assets/css/account/orders.css">
+  <link rel="stylesheet" href="../assets/css/account/timeline.css">
+  <link rel="stylesheet" href="../assets/css/account/track.css">
+  <link rel="stylesheet" href="../assets/css/account/profile.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.kz/en/" },
+      { "@type": "ListItem", "position": 2, "name": "My account", "item": "https://example.kz/en/account.html" }
+    ]
+  }
+  </script>
+</head>
+<body class="page page--account">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner container">
+      <button class="header__burger icon-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="header__burger-line header__burger-line--top" d="M3 8h18"/><path class="header__burger-line header__burger-line--bottom" d="M3 16h18"/></svg>
+      </button>
+
+      <nav class="header__nav nav" id="site-nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="catalog.html">Catalogue</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?category=women">Women</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?category=men">Men</a></li>
+          <li class="nav__item"><a class="nav__link" href="catalog.html?sort=new">New in</a></li>
+        </ul>
+        <div class="nav__footer">
+          <nav class="lang-switch lang-switch--nav" aria-label="Site language">
+            <a class="lang-switch__link" href="../account.html" hreflang="kk" lang="kk" title="Қазақша">Қаз</a>
+            <a class="lang-switch__link" href="../ru/account.html" hreflang="ru" lang="ru" title="Русский">Рус</a>
+            <a class="lang-switch__link lang-switch__link--active" href="account.html" hreflang="en" lang="en" title="English" aria-current="true">Eng</a>
+          </nav>
+          <p class="nav__contact">Almaty · <a href="tel:+77270000000">+7 727 000 00 00</a></p>
+        </div>
+      </nav>
+
+      <a class="header__logo" href="index.html" aria-label="Örmek — home">Örmek</a>
+
+      <div class="header__actions">
+        <nav class="lang-switch lang-switch--header" aria-label="Site language">
+          <a class="lang-switch__link" href="../account.html" hreflang="kk" lang="kk" title="Қазақша">Қаз</a>
+          <a class="lang-switch__link" href="../ru/account.html" hreflang="ru" lang="ru" title="Русский">Рус</a>
+          <a class="lang-switch__link lang-switch__link--active" href="account.html" hreflang="en" lang="en" title="English" aria-current="true">Eng</a>
+        </nav>
+        <a class="icon-button" href="catalog.html#catalog-search" aria-label="Search products">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </a>
+        <a class="icon-button header__account" href="account.html" aria-label="My account" aria-current="page">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        </a>
+        <a class="icon-button header__cart" href="cart.html" aria-label="Bag">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="header__cart-count" aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="account">
+    <div class="container">
+      <!-- Секция: заголовок кабинета -->
+      <div class="account__head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Home</a></li>
+            <li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">My account</span></li>
+          </ol>
+        </nav>
+        <h1 class="account__title">My account</h1>
+        <p class="account__greeting" data-greeting>Your orders, their status and your details — all in one place.</p>
+      </div>
+
+      <div class="account__layout">
+        <!-- Секция: меню кабинета -->
+        <nav class="account-nav" aria-label="Account sections">
+          <ul class="account-nav__list">
+            <li>
+              <a class="account-nav__link" href="#orders" data-tab-link="orders">
+                <svg class="account-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                <span>My orders</span>
+                <span class="account-nav__count" data-orders-count></span>
+              </a>
+            </li>
+            <li>
+              <a class="account-nav__link" href="#track" data-tab-link="track">
+                <svg class="account-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+                <span>Track an order</span>
+              </a>
+            </li>
+            <li>
+              <a class="account-nav__link" href="#profile" data-tab-link="profile">
+                <svg class="account-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+                <span>Personal details</span>
+              </a>
+            </li>
+            <li>
+              <!-- WordPress: wc_logout_url() -->
+              <a class="account-nav__link account-nav__link--muted" href="index.html">
+                <svg class="account-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 5H5v14h9"/><path d="m16 8 4 4-4 4M20 12H10"/></svg>
+                <span>Log out</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="account__panels">
+          <!-- Секция: мои заказы -->
+          <section class="account__panel" id="orders" data-tab-panel aria-labelledby="orders-title">
+            <h2 class="account__panel-title" id="orders-title">My orders</h2>
+            <p class="account__panel-text">Open an order to see where it is, what is in it and where it is going.</p>
+            <ul class="orders" data-orders data-reveal-stagger="0.08" aria-live="polite"></ul>
+            <div class="orders-empty" data-orders-empty hidden>
+              <p>No orders yet.</p>
+              <a class="button button--primary" href="catalog.html">Shop the catalogue</a>
+            </div>
+          </section>
+
+          <!-- Секция: отслеживание заказа -->
+          <section class="account__panel" id="track" data-tab-panel aria-labelledby="track-title">
+            <h2 class="account__panel-title" id="track-title">Track an order</h2>
+            <p class="account__panel-text">Enter your order number and phone, and we will show where your order is right now. No account needed.</p>
+            <form class="track-form" action="#" method="post" novalidate>
+              <div class="field">
+                <label class="field__label" for="tr-order">Order number</label>
+                <input class="field__input" id="tr-order" name="order" type="text" placeholder="ORM-104821" autocomplete="off" required>
+                <p class="field__error" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="tr-phone">Phone</label>
+                <input class="field__input" id="tr-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7__) ___-__-__" required>
+                <p class="field__error" hidden></p>
+              </div>
+              <button class="button button--primary track-form__submit" type="submit">Check</button>
+              <p class="track-form__hint">You will find the order number in the confirmation email and text message.</p>
+            </form>
+            <div class="track-result" data-track-result hidden aria-live="polite"></div>
+          </section>
+
+          <!-- Секция: личные данные -->
+          <section class="account__panel" id="profile" data-tab-panel aria-labelledby="profile-title">
+            <h2 class="account__panel-title" id="profile-title">Personal details</h2>
+            <p class="account__panel-text">These details are filled in for you automatically at checkout.</p>
+            <form class="profile-form" action="#" method="post" novalidate>
+              <fieldset class="profile-form__group">
+                <legend class="profile-form__legend">Contact</legend>
+                <div class="field profile-form__field--wide">
+                  <label class="field__label" for="pf-name">Full name *</label>
+                  <input class="field__input" id="pf-name" name="name" type="text" autocomplete="name" required>
+                  <p class="field__error" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pf-phone">Phone *</label>
+                  <input class="field__input" id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+                  <p class="field__error" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pf-email">Email</label>
+                  <input class="field__input" id="pf-email" name="email" type="email" autocomplete="email">
+                  <p class="field__error" hidden></p>
+                </div>
+              </fieldset>
+              <fieldset class="profile-form__group">
+                <legend class="profile-form__legend">Delivery address</legend>
+                <div class="field">
+                  <label class="field__label" for="pf-city">City</label>
+                  <select class="field__input field__input--select" id="pf-city" name="city" autocomplete="address-level2">
+                    <option value="">Choose</option>
+                    <option>Almaty</option>
+                    <option>Astana</option>
+                    <option>Shymkent</option>
+                    <option>Karaganda</option>
+                    <option>Aktobe</option>
+                    <option>Atyrau</option>
+                    <option>Oskemen</option>
+                    <option>Other city</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pf-address">Street, building, apartment</label>
+                  <input class="field__input" id="pf-address" name="address" type="text" autocomplete="street-address">
+                </div>
+              </fieldset>
+              <div class="profile-form__actions">
+                <button class="button button--primary" type="submit">Save</button>
+                <p class="profile-form__note">* — required fields</p>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="footer__logo" href="index.html">Örmek</a>
+          <p class="footer__about">A small sewing workshop in Almaty. We make everyday essentials from natural fabrics.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Shop sections">
+          <h2 class="footer__title">Shop</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html?category=women">Women</a></li>
+            <li><a class="footer__link" href="catalog.html?category=men">Men</a></li>
+            <li><a class="footer__link" href="catalog.html?sort=new">New in</a></li>
+            <li><a class="footer__link" href="catalog.html?sale=1">Sale</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Customer help">
+          <h2 class="footer__title">Help</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="account.html#track">Track your order</a></li>
+            <li><a class="footer__link" href="#">Delivery and payment</a></li>
+            <li><a class="footer__link" href="#">Returns</a></li>
+            <li><a class="footer__link" href="#">Size chart</a></li>
+            <li><a class="footer__link" href="#">Privacy policy</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__title">Contact</h2>
+          <address class="footer__address footer__list">
+            <span>10 Abay Avenue, Almaty</span>
+            <a class="footer__link" href="tel:+77270000000">+7 727 000 00 00</a>
+            <a class="footer__link" href="mailto:hello@example.kz">hello@example.kz</a>
+            <span>Daily 10:00–20:00</span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Örmek. All rights reserved.</p>
+        <ul class="footer__socials">
+          <li><a class="footer__link" href="#" rel="noopener">Instagram</a></li>
+          <li><a class="footer__link" href="#" rel="noopener">Telegram</a></li>
+          <li><a class="footer__link" href="#" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Общие скрипты -->
+  <script src="../assets/js/common/i18n.js" defer></script>
+  <script src="../assets/js/common/products.js" defer></script>
+  <script src="../assets/js/common/cart-store.js" defer></script>
+  <script src="../assets/js/common/account-store.js" defer></script>
+  <script src="../assets/js/common/phone.js" defer></script>
+  <script src="../assets/js/common/toast.js" defer></script>
+  <script src="../assets/js/common/header.js" defer></script>
+  <!-- Скрипты личного кабинета -->
+  <script src="../assets/js/account/timeline.js" defer></script>
+  <script src="../assets/js/account/tabs.js" defer></script>
+  <script src="../assets/js/account/orders.js" defer></script>
+  <script src="../assets/js/account/track.js" defer></script>
+  <script src="../assets/js/account/profile.js" defer></script>
+  <script src="../assets/js/common/reveal.js" defer></script>
+</body>
+</html>

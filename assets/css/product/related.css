@@ -1,0 +1,5 @@
+/* Product — Block: related (сетка карточек — common/product-card.css) */
+
+.related {
+  border-top: 1px solid var(--c-line);
+}

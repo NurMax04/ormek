@@ -1,0 +1,33 @@
+/* Block: breadcrumbs (WordPress: woocommerce_breadcrumb / Yoast breadcrumbs) */
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: "/";
+  color: var(--c-line-strong);
+}
+
+.breadcrumbs__link {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.breadcrumbs__link:hover {
+  color: var(--c-ink);
+}
+
+.breadcrumbs__current {
+  color: var(--c-ink);
+}
