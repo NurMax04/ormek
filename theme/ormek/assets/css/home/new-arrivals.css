@@ -1,0 +1,20 @@
+/* Home — Block: new-arrivals (сетка карточек — common/product-card.css) */
+
+.new-arrivals {
+  border-top: 1px solid var(--c-line);
+}
+
+.new-arrivals__footer {
+  display: none;
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .new-arrivals__head-link {
+    display: none;
+  }
+
+  .new-arrivals__footer {
+    display: block;
+  }
+}

@@ -1,0 +1,94 @@
+/* Cart — Block: checkout (форма оформления) */
+
+.checkout__group + .checkout__group {
+  margin-top: 40px;
+}
+
+.checkout__legend {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-family: var(--f-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.checkout__legend-index {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--c-muted);
+}
+
+.checkout__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.checkout__field--wide {
+  grid-column: 1 / -1;
+}
+
+.checkout__options {
+  display: grid;
+  gap: 8px;
+}
+
+/* вариант доставки/оплаты как карточка */
+.checkout__option {
+  padding: 16px;
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.checkout__option:hover {
+  border-color: var(--c-line-strong);
+}
+
+.checkout__option:has(.choice__input:checked) {
+  border-color: var(--c-ink);
+}
+
+.checkout__option-price {
+  margin-left: auto;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.checkout__address {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 16px;
+  transition:
+    grid-template-rows var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    margin-top var(--dur) var(--ease-out);
+}
+
+.checkout__address > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.checkout__address.is-collapsed {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+}
+
+.checkout__consent {
+  margin-top: 32px;
+}
+
+@media (max-width: 560px) {
+  .checkout__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkout__comment {
+  margin-top: 24px;
+}

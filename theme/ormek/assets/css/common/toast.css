@@ -1,0 +1,48 @@
+/* Block: toast (уведомление «добавлено в корзину») */
+
+.toast {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 24px;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 16px 14px 20px;
+  background: var(--c-ink);
+  color: var(--c-surface);
+  font-size: var(--fs-sm);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.toast__text {
+  flex: 1;
+}
+
+.toast__link {
+  flex-shrink: 0;
+  padding-bottom: 1px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}

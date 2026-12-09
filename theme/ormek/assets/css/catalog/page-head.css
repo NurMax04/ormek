@@ -1,0 +1,21 @@
+/* Catalog — Block: page-head */
+
+.page-head {
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+.page-head__title {
+  margin-top: 24px;
+  font-family: var(--f-display);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.page-head__text {
+  max-width: 56ch;
+  margin-top: 20px;
+  color: var(--c-ink-soft);
+}

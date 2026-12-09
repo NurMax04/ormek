@@ -1,0 +1,123 @@
+/* Cart — Block: summary (итог заказа) */
+
+.summary {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  padding: clamp(24px, 3vw, 32px);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+}
+
+.summary__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.summary__rows {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: var(--fs-sm);
+}
+
+.summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summary__row dt {
+  color: var(--c-muted);
+}
+
+.summary__row dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.summary__row--discount dd {
+  color: var(--c-success);
+}
+
+.summary__row--total {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-line);
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+.summary__row--total dt {
+  color: var(--c-ink);
+}
+
+.summary__hint {
+  margin-top: 16px;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.summary__progress {
+  height: 2px;
+  margin-top: 8px;
+  background: var(--c-line);
+  overflow: hidden;
+}
+
+.summary__progress-bar {
+  height: 100%;
+  background: var(--c-ink);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.summary__promo {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.summary__promo .field__input {
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+}
+
+.summary__promo-message {
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+}
+
+.summary__promo-message--ok {
+  color: var(--c-success);
+}
+
+.summary__promo-message--error {
+  color: var(--c-error);
+}
+
+.summary__submit {
+  margin-top: 24px;
+}
+
+.summary__secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.summary__secure-icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1024px) {
+  .summary {
+    position: static;
+  }
+}

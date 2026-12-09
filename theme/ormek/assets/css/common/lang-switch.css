@@ -1,0 +1,62 @@
+/* Block: lang-switch (переключатель языка: шапка + мобильное меню)
+   WordPress: Polylang — pll_the_languages(), WPML — icl_get_languages() */
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lang-switch__link {
+  position: relative;
+  padding: 6px 7px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--c-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.lang-switch__link::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.lang-switch__link:hover {
+  color: var(--c-ink);
+}
+
+.lang-switch__link--active {
+  color: var(--c-ink);
+}
+
+.lang-switch__link--active::after {
+  transform: scaleX(1);
+}
+
+.lang-switch--header {
+  margin-right: 8px;
+}
+
+/* в мобильном меню — крупнее, над контактами */
+.lang-switch--nav {
+  margin: 0 0 16px -7px;
+}
+
+.lang-switch--nav .lang-switch__link {
+  padding: 10px 7px;
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 560px) {
+  .lang-switch--header {
+    display: none;
+  }
+}

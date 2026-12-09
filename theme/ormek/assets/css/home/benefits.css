@@ -1,0 +1,70 @@
+/* Home — Block: benefits */
+
+.benefits__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2.4vw, 40px);
+  counter-reset: benefit;
+}
+
+.benefits__item {
+  position: relative;
+  padding-top: 24px;
+  counter-increment: benefit;
+}
+
+/* линия, которая «прорисовывается» при появлении */
+.benefits__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--c-ink);
+  transform-origin: left;
+  transition: transform 1s var(--ease-out) var(--reveal-delay, 0s);
+}
+
+.js .benefits__item[data-reveal]::before {
+  transform: scaleX(0);
+}
+
+.js .benefits__item.is-visible::before {
+  transform: scaleX(1);
+}
+
+.benefits__item::after {
+  content: counter(benefit, decimal-leading-zero);
+  position: absolute;
+  top: 24px;
+  right: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.benefits__title {
+  max-width: 18ch;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.benefits__text {
+  margin-top: 12px;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+@media (max-width: 900px) {
+  .benefits__list {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .benefits__list {
+    grid-template-columns: 1fr;
+  }
+}

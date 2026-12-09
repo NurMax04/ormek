@@ -1,0 +1,48 @@
+/* Cart — Block: cart-page (заголовок и раскладка: товары + форма / итог) */
+
+.cart-page {
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: var(--space-section);
+}
+
+.cart-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.cart-page__title {
+  margin-top: 20px;
+  font-family: var(--f-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cart-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: start;
+}
+
+.cart-page__main {
+  display: grid;
+  gap: 48px;
+}
+
+.cart-page__section-title {
+  margin-bottom: 20px;
+  font-family: var(--f-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .cart-page__layout {
+    grid-template-columns: 1fr;
+  }
+}

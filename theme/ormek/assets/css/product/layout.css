@@ -1,0 +1,36 @@
+/* Product — Block: product (раскладка: галерея + информация) */
+
+.product {
+  padding-top: clamp(16px, 2vw, 24px);
+  padding-bottom: var(--space-section);
+}
+
+.product__breadcrumbs {
+  margin-bottom: 24px;
+}
+
+.product__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+
+.product__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+@media (max-width: 900px) {
+  .product__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .product__aside {
+    position: static;
+  }
+
+  .product__gallery {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
